@@ -11,9 +11,9 @@
 // kept as its own value (at most 353599) and the body accumulates as a
 // digit stream; the rearranged number is body * 10^6 + head, and
 // 10^6 mod 97 = 27, so the line passes when (body % 97 * 27 + head) % 97
-// is 1. The body is reduced mod 97 only once it passes 2e7, which keeps
-// every intermediate inside int32 (2e7 * 100 + 35 < 2^31) while reducing
-// only every few characters.
+// is 1. The body is reduced mod 97 only once it passes 21474836, the
+// largest threshold that keeps every intermediate inside int32
+// (21474836 * 100 + 35 < 2^31) while reducing only every few characters.
 //
 // A line that is already doomed — a non-letter among the first two
 // characters, a letter in the check digits, punctuation or a non-ASCII
@@ -77,7 +77,7 @@ while (i < n) {
       const m = mul[b];
       if (m !== 0) {
         body = body * m + val[b];
-        if (body > 2e7) body %= 97;
+        if (body > 21474836) body %= 97;
         if (++pos > 34) {
           bad = 2;
           const e = buf.indexOf(10, i);
